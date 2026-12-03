@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusSpark AI — College MBTI Personality Assessment</title>
+
+  <!-- Inter Font for Crisp Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration for Canva AI Inspired Tokens & Inter Font -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            canva: {
+              cyan: '#00C4CC',
+              indigo: '#5B4BFF',
+              purple: '#7D2AE8',
+              violet: '#8B3DFF',
+              pink: '#D946EF',
+              surface: '#F7F8FC',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-[#F7F8FC] text-slate-800 font-sans antialiased min-h-screen relative overflow-x-hidden selection:bg-purple-200 selection:text-purple-900">
+
+  <!-- Ambient Canva AI Soft Gradient Orbs (Decorative Background) -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+    <div class="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-[#00C4CC]/20 blur-3xl"></div>
+    <div class="absolute top-1/4 -right-28 w-[28rem] h-[28rem] rounded-full bg-[#8B3DFF]/15 blur-3xl"></div>
+    <div class="absolute -bottom-32 left-1/3 w-[26rem] h-[26rem] rounded-full bg-[#D946EF]/15 blur-3xl"></div>
+  </div>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-purple-100/80 shadow-sm print:hidden">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#00C4CC] via-[#6C47FF] to-[#8B3DFF] flex items-center justify-center shadow-md shadow-purple-500/25 group-hover:scale-105 transition-transform">
+          <!-- Sparkle AI Icon -->
+          <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z" />
+            <path d="M19 2L19.9 4.5L22.4 5.4L19.9 6.3L19 8.8L18.1 6.3L15.6 5.4L18.1 4.5L19 2Z" opacity="0.85" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold text-base sm:text-lg tracking-tight bg-gradient-to-r from-[#00A8B5] via-[#6C47FF] to-[#8B3DFF] bg-clip-text text-transparent">
+              CampusSpark
+            </span>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gradient-to-r from-[#00C4CC]/15 to-[#8B3DFF]/15 text-[#6C47FF] border border-purple-200/70">
+              AI MBTI
+            </span>
+          </div>
+          <p class="hidden sm:block text-[11px] text-slate-500 font-medium leading-none mt-0.5">
+            College Personality &amp; Study Studio
+          </p>
+        </div>
+      </button>
+
+      <!-- Live Progress Indicator (Visible on Quiz Page) -->
+      <div id="navProgressWrapper" class="hidden md:flex items-center gap-3 bg-slate-50/90 border border-purple-100 px-3.5 py-1.5 rounded-full">
+        <span id="navProgressText" class="text-xs font-semibold text-slate-600 whitespace-nowrap">0 / 20 Answered</span>
+        <div class="w-28 h-2 bg-purple-100 rounded-full overflow-hidden">
+          <div id="navProgressBar" class="h-full w-0 rounded-full bg-gradient-to-r from-[#00C4CC] via-[#6C47FF] to-[#D946EF] transition-all duration-300"></div>
+        </div>
+      </div>
+
+      <!-- Navigation Actions -->
+      <div class="flex items-center gap-2">
+        <button id="openHistoryBtn" type="button" class="hidden items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold text-slate-600 bg-slate-100/90 hover:bg-purple-50 hover:text-[#6C47FF] transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span class="hidden sm:inline">Saved</span>
+          <span id="historyCountBadge" class="px-1.5 py-0.2 rounded-full bg-[#7D2AE8] text-white text-[10px]">0</span>
+        </button>
+
+        <button id="openExplorerBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold text-[#6C47FF] bg-purple-50 hover:bg-purple-100 border border-purple-200/70 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+          </svg>
+          <span>16 Types</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Slim Progress Bar -->
+    <div id="mobileProgressBarTrack" class="md:hidden w-full h-1 bg-purple-100">
+      <div id="mobileProgressBar" class="h-full w-0 bg-gradient-to-r from-[#00C4CC] via-[#6C47FF] to-[#D946EF] transition-all duration-300"></div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Banner (Replaces alert() completely) -->
+  <div id="toastContainer" class="fixed top-20 right-4 left-4 sm:left-auto sm:w-96 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- Main Content Area -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- ==================== VIEW 1: SINGLE-PAGE QUESTIONNAIRE ==================== -->
+    <section id="quizView" class="space-y-6">
+
+      <!-- Canva AI Styled Hero Banner -->
+      <div class="p-[1.5px] rounded-3xl bg-gradient-to-r from-[#00C4CC] via-[#7D2AE8] to-[#D946EF] shadow-xl shadow-purple-500/10">
+        <div class="bg-white/95 backdrop-blur-xl rounded-[22.5px] p-6 sm:p-8 relative overflow-hidden">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-[#00C4CC]/15 via-[#6C47FF]/15 to-[#D946EF]/15 border border-purple-200/60 text-xs font-semibold text-[#6C47FF] mb-4">
+            <svg class="w-3.5 h-3.5 text-[#8B3DFF]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z" />
+            </svg>
+            <span>Designed for College &amp; University Students</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
+            Unlock Your
+            <span class="bg-gradient-to-r from-[#00B4BD] via-[#6C47FF] to-[#C026D3] bg-clip-text text-transparent">
+              Campus Personality
+            </span>
+            Blueprint
+          </h1>
+
+          <p class="mt-3 text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
+            Answer 20 quick multiple-choice questions inspired by real university life—lectures, group projects, exams, and social energy. Hit <strong class="text-slate-800">Save &amp; Analyze</strong> at the bottom to generate your personalized MBTI report, study methods, and career matches.
+          </p>
+
+          <!-- Optional Student Info Inputs (Canva Prompt-Bar Inspired) -->
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="studentNameInput" class="block text-xs font-semibold text-slate-500 mb-1.5 ml-1">
+                Your Name <span class="font-normal text-slate-400">(Optional)</span>
+              </label>
+              <input id="studentNameInput" type="text" maxlength="40" placeholder="e.g., Alex Kim"
+                class="w-full px-4 py-2.5 rounded-2xl bg-slate-50/90 border border-purple-100 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#7D2AE8] focus:ring-4 focus:ring-purple-500/15 transition-all" />
+            </div>
+            <div>
+              <label for="studentMajorInput" class="block text-xs font-semibold text-slate-500 mb-1.5 ml-1">
+                Major / Field of Study <span class="font-normal text-slate-400">(Optional)</span>
+              </label>
+              <input id="studentMajorInput" type="text" maxlength="50" placeholder="e.g., Computer Science, Psychology, Undecided"
+                class="w-full px-4 py-2.5 rounded-2xl bg-slate-50/90 border border-purple-100 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#7D2AE8] focus:ring-4 focus:ring-purple-500/15 transition-all" />
+            </div>
+          </div>
+
+          <!-- Quick Utility Bar -->
+          <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="inline-flex items-center gap-1.5 font-medium">
+                <span class="w-2 h-2 rounded-full bg-[#00C4CC]"></span> 20 Questions on 1 Page
+              </span>
+              <span class="inline-flex items-center gap-1.5 font-medium">
+                <span class="w-2 h-2 rounded-full bg-[#7D2AE8]"></span> ~3 Minutes
+              </span>
+              <span class="inline-flex items-center gap-1.5 font-medium">
+                <span class="w-2 h-2 rounded-full bg-[#D946EF]"></span> Instant Campus Report
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="demoFillBtn" type="button" class="px-3 py-1.5 rounded-full bg-purple-50 hover:bg-purple-100 text-[#6C47FF] font-semibold transition-colors">
+                ✦ Auto-Fill Demo
+              </button>
+              <button id="resetQuizBtn" type="button" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold transition-colors">
+                Clear All
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline Validation Warning Banner (Hidden by Default) -->
+      <div id="validationAlert" class="hidden rounded-2xl bg-rose-50 border border-rose-200 p-4 flex items-start gap-3 shadow-sm">
+        <div class="w-8 h-8 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h3 class="text-sm font-bold text-rose-800">Almost there!</h3>
+          <p id="validationAlertText" class="text-xs sm:text-sm text-rose-700 mt-0.5">
+            Please answer all remaining questions before saving.
+          </p>
+        </div>
+      </div>
+
+      <!-- Single-Page Multiple-Choice Questions Form -->
+      <form id="mbtiForm" novalidate class="space-y-4">
+        <div id="questionsContainer" class="space-y-4">
+          <!-- Questions are dynamically rendered here by JavaScript -->
+        </div>
+
+        <!-- Bottom Save & Analyze Action Card -->
+        <div class="sticky bottom-3 z-30 pt-2">
+          <div class="bg-white/95 backdrop-blur-xl border border-purple-200/80 rounded-3xl p-4 sm:p-5 shadow-xl shadow-purple-900/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="w-full sm:w-auto text-center sm:text-left">
+              <div class="flex items-center justify-center sm:justify-start gap-2">
+                <span id="bottomProgressCount" class="text-sm font-bold text-slate-800">0 of 20 answered</span>
+                <span id="bottomProgressPercent" class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-[#6C47FF]">0%</span>
+              </div>
+              <p id="bottomProgressHint" class="text-xs text-slate-500 mt-0.5">
+                Select an option for each statement to unlock your analysis.
+              </p>
+            </div>
+
+            <button id="saveAnalyzeBtn" type="submit"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full font-bold text-sm sm:text-base text-white bg-gradient-to-r from-[#00C4CC] via-[#6C47FF] to-[#8B3DFF] hover:brightness-105 active:scale-[0.98] shadow-lg shadow-purple-500/30 transition-all cursor-pointer">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z" />
+              </svg>
+              <span>Save &amp; Analyze My MBTI</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== VIEW 2: AI ANALYZING TRANSITION ==================== -->
+    <section id="loadingView" class="hidden py-20 text-center">
+      <div class="max-w-md mx-auto bg-white/90 backdrop-blur-xl border border-purple-100 rounded-3xl p-8 sm:p-10 shadow-xl shadow-purple-500/10">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-[#00C4CC] via-[#6C47FF] to-[#D946EF] flex items-center justify-center shadow-lg shadow-purple-500/30 animate-pulse">
+          <svg class="w-8 h-8 text-white animate-spin" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+            <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+          </svg>
+        </div>
+        <h2 class="mt-6 text-xl font-extrabold bg-gradient-to-r from-[#00A8B5] via-[#6C47FF] to-[#C026D3] bg-clip-text text-transparent">
+          Crafting Your Campus Blueprint...
+        </h2>
+        <p class="mt-2 text-sm text-slate-500">
+          Analyzing your cognitive preferences, study style, and career alignment.
+        </p>
+        <div class="mt-6 w-full h-2 rounded-full bg-purple-100 overflow-hidden">
+          <div class="h-full w-2/3 rounded-full bg-gradient-to-r from-[#00C4CC] via-[#7D2AE8] to-[#D946EF] animate-pulse"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: PERSONALITY ANALYSIS REPORT ==================== -->
+    <section id="analysisView" class="hidden space-y-6">
+      <!-- Analysis Content Dynamically Populated Here -->
+      <div id="analysisContent" class="space-y-6"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-4xl mx-auto px-4 sm:px-6 pb-10 pt-4 text-center text-xs text-slate-400 print:hidden">
+    <p>CampusSpark AI MBTI Studio &bull; Built for college self-discovery, smarter studying, and career exploration.</p>
+  </footer>
+
+  <!-- ==================== MODAL: EXPLORE ALL 16 MBTI TYPES ==================== -->
+  <div id="explorerModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-purple-100 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-[#00C4CC]/10 via-[#6C47FF]/10 to-[#D946EF]/10">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">Explore All 16 College MBTI Types</h2>
+          <p class="text-xs text-slate-500">Click any personality type to preview its full campus profile.</p>
+        </div>
+        <button id="closeExplorerBtn" type="button" class="w-9 h-9 rounded-full bg-white hover:bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="explorerModalBody" class="p-6 overflow-y-auto">
+        <!-- Populated dynamically with either the 16-type grid or a specific type preview -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SAVED RESULTS HISTORY ==================== -->
+  <div id="historyModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[80vh] flex flex-col shadow-2xl border border-purple-100 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-[#00C4CC]/10 via-[#6C47FF]/10 to-[#D946EF]/10">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">Saved Assessments</h2>
+          <p class="text-xs text-slate-500">Revisit your previously saved MBTI reports.</p>
+        </div>
+        <button id="closeHistoryBtn" type="button" class="w-9 h-9 rounded-full bg-white hover:bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="historyModalBody" class="p-5 overflow-y-auto space-y-3">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="px-6 py-3 border-t border-slate-100 bg-slate-50 flex justify-end">
+        <button id="clearHistoryBtn" type="button" class="text-xs font-semibold text-rose-600 hover:text-rose-700 px-3 py-1.5 rounded-full hover:bg-rose-50 transition-colors">
+          Clear Saved History
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. COLLEGE-TAILORED MBTI QUESTIONS (20 Questions: 5 per Dimension)
+      //    Values are odd (+3, +1, -1, -3), guaranteeing zero 50/50 ties per axis.
+      // =========================================================================
+      const QUESTIONS = [
+        {
+          id: 1,
+          axis: 'EI',
+          target: 'E',
+          category: 'Campus Energy',
+          text: 'After a packed week of lectures and exams, I recharge best by hanging out with friends or going to a campus event.'
+        },
+        {
+          id: 2,
+          axis: 'SN',
+          target: 'S',
+          category: 'Learning Style',
+          text: 'I understand course material fastest when professors use real-world examples, concrete facts, and step-by-step walkthroughs.'
+        },
+        {
+          id: 3,
+          axis: 'TF',
+          target: 'T',
+          category: 'Decision Making',
+          text: 'In group projects, I prioritize objective logic and efficiency—even if that means giving direct, blunt constructive feedback.'
+        },
+        {
+          id: 4,
+          axis: 'JP',
+          target: 'J',
+          category: 'Study Rhythm',
+          text: 'At the start of every semester, I map out all syllabus deadlines, exam dates, and project milestones in a calendar or planner.'
+        },
+        {
+          id: 5,
+          axis: 'EI',
+          target: 'I',
+          category: 'Campus Energy',
+          text: 'I retain far more information when studying solo in a quiet corner of the library than in a lively group study session.'
+        },
+        {
+          id: 6,
+          axis: 'SN',
+          target: 'N',
+          category: 'Learning Style',
+          text: 'I get most excited by classes that explore abstract theories, big-picture patterns, and bold future possibilities.'
+        },
+        {
+          id: 7,
+          axis: 'TF',
+          target: 'F',
+          category: 'Decision Making',
+          text: 'When choosing a major or career path, aligning with my personal values and helping people matters more than pure status or salary.'
+        },
+        {
+          id: 8,
+          axis: 'JP',
+          target: 'P',
+          category: 'Study Rhythm',
+          text: 'I often produce my most creative essays or presentations under the adrenaline rush of an approaching deadline.'
+        },
+        {
+          id: 9,
+          axis: 'EI',
+          target: 'E',
+          category: 'Campus Energy',
+          text: 'On the first day of a new class, I naturally strike up conversations with classmates sitting next to me.'
+        },
+        {
+          id: 10,
+          axis: 'SN',
+          target: 'S',
+          category: 'Learning Style',
+          text: 'Before writing a paper or building a project, I closely follow the grading rubric and proven guidelines step by step.'
+        },
+        {
+          id: 11,
+          axis: 'TF',
+          target: 'T',
+          category: 'Decision Making',
+          text: 'When a classmate vents about a stressful semester, my first instinct is to diagnose the root issue and suggest practical fixes.'
+        },
+        {
+          id: 12,
+          axis: 'JP',
+          target: 'J',
+          category: 'Study Rhythm',
+          text: 'I feel genuinely stressed when teammates change our project direction at the last minute instead of sticking to the agreed schedule.'
+        },
+        {
+          id: 13,
+          axis: 'EI',
+          target: 'I',
+          category: 'Campus Energy',
+          text: 'During seminar discussions, I prefer to process my thoughts silently first and only speak when I have something fully formed.'
+        },
+        {
+          id: 14,
+          axis: 'SN',
+          target: 'N',
+          category: 'Learning Style',
+          text: 'I frequently connect ideas across totally different courses and love pitching unconventional angles for assignments.'
+        },
+        {
+          id: 15,
+          axis: 'TF',
+          target: 'F',
+          category: 'Decision Making',
+          text: 'Keeping team morale high and making sure every voice in a group project feels respected is just as important as the final grade.'
+        },
+        {
+          id: 16,
+          axis: 'JP',
+          target: 'P',
+          category: 'Study Rhythm',
+          text: 'I prefer keeping my weekends and daily study routine open-ended so I can say yes to spontaneous plans or follow sudden curiosity.'
+        },
+        {
+          id: 17,
+          axis: 'EI',
+          target: 'E',
+          category: 'Campus Energy',
+          text: 'Joining student clubs, campus organizations, or networking mixers energizes me rather than draining my battery.'
+        },
+        {
+          id: 18,
+          axis: 'SN',
+          target: 'S',
+          category: 'Learning Style',
+          text: 'I enjoy hands-on labs, practical case studies, and tangible skills much more than open-ended philosophical debates.'
+        },
+        {
+          id: 19,
+          axis: 'TF',
+          target: 'T',
+          category: 'Decision Making',
+          text: 'I can easily stay emotionally detached and evaluate an academic debate strictly on evidence, data, and logical consistency.'
+        },
+        {
+          id: 20,
+          axis: 'JP',
+          target: 'J',
+          category: 'Study Rhythm',
+          text: 'I love submitting assignments ahead of schedule so I can relax completely without unfinished work hanging over my head.'
+        }
+      ];
+
+      // Multiple-choice answer choices for every question
+      const CHOICE_OPTIONS = [
+        { label: 'Strongly Agree', short: 'Strongly Agree', value: 3 },
+        { label: 'Agree', short: 'Agree', value: 1 },
+        { label: 'Disagree', short: 'Disagree', value: -1 },
+        { label: 'Strongly Disagree', short: 'Strongly Disagree', value: -3 }
+      ];
+
+      // =========================================================================
+      // 2. COMPLETE 16 MBTI PROFILES (TAILORED FOR COLLEGE STUDENTS)
+      // =========================================================================
+      const MBTI_PROFILES = {
+        INTJ: {
+          code: 'INTJ',
+          title: 'The Strategic Architect',
+          group: 'Analyst',
+          emoji: '♟️',
+          tagline: 'Independent, visionary, and laser-focused on mastering complex systems.',
+          gradient: 'from-[#4F46E5] via-[#7D2AE8] to-[#00C4CC]',
+          overview: 'As an INTJ on campus, you treat university like a strategic laboratory. You love decoding complex frameworks, questioning outdated assumptions, and mapping out long-term goals well beyond graduation. You thrive on autonomy and high intellectual standards.',
+          strengths: [
+            'Exceptional long-term academic planning and self-discipline without needing supervision.',
+            'Sharp analytical mind capable of synthesizing dense readings into clear mental models.',
+            'Independent thinker who produces original, deeply researched essays and theses.',
+            'Calm and decisive under exam pressure thanks to structured preparation.'
+          ],
+          weaknesses: [
+            'Can grow impatient with disorganized group projects or teammates who lack clear goals.',
+            'May over-engineer assignments or become overly critical of imperfect work.',
+            'Tendency to isolate during stressful weeks instead of leaning on professors or peers.',
+            'Can overlook emotional dynamics when giving blunt feedback to classmates.'
+          ],
+          studyMethods: [
+            'Concept Mapping & First Principles: Break chapters down into core axioms and build your own synthesis sheets rather than rote memorizing.',
+            'Deep Work Sprints: Block 90-minute distraction-free sessions in silent zones to tackle your hardest analytical problem sets.',
+            'Reverse-Engineer Exams: Analyze past exam papers early in the term to identify recurring logic patterns and focus effort strategically.',
+            'Teach via Outline: Condense an entire week of lectures into a single structured one-page executive brief.'
+          ],
+          idealStudySpot: 'Quiet upper-floor library carrel with dual screens and noise-canceling headphones.',
+          groupRole: 'Chief Strategist — designs the project architecture, timeline, and quality benchmark.',
+          stressReset: 'Unplug completely for a solo walk, chess match, or deep dive into a personal side project.',
+          careers: ['AI / Machine Learning Engineer', 'Management Consultant', 'Data Scientist', 'Quantitative Analyst', 'Product Strategist', 'University Professor / Researcher'],
+          majors: ['Computer Science', 'Economics', 'Systems Engineering', 'Philosophy & Logic'],
+          matches: ['ENFP', 'ENTP']
+        },
+        INTP: {
+          code: 'INTP',
+          title: 'The Curious Theorist',
+          group: 'Analyst',
+          emoji: '🔬',
+          tagline: 'Inventive, analytical, and endlessly fascinated by how everything works.',
+          gradient: 'from-[#00B4BD] via-[#5B4BFF] to-[#7D2AE8]',
+          overview: 'As an INTP student, your superpower is intellectual curiosity. You are happiest when exploring rabbit holes, debating theories, and solving puzzles nobody else noticed. Routine busywork bores you, but give you an intriguing problem and you will innovate effortlessly.',
+          strengths: [
+            'Brilliant abstract reasoning and knack for spotting logical flaws or hidden patterns.',
+            'Highly original problem-solver who brings unexpected breakthroughs to projects.',
+            'Open-minded, objective, and eager to learn across interdisciplinary fields.',
+            'Stays cool-headed and analytical even when plans fall apart.'
+          ],
+          weaknesses: [
+            'Prone to procrastination on repetitive assignments or classes that feel purely procedural.',
+            'Can fall into "research rabbit holes" and struggle to stop researching and start writing.',
+            'May forget minor administrative deadlines, attendance policies, or formatting rules.',
+            'Sometimes hesitant to share brilliant insights unless directly asked in class.'
+          ],
+          studyMethods: [
+            'The Feynman Technique: Explain tricky concepts in your own words as if teaching a curious friend—this exposes gaps instantly.',
+            'Gamified Micro-Deadlines: Break huge papers into 25-minute Pomodoro quests to outsmart procrastination.',
+            'Cross-Disciplinary Linking: Connect dry coursework to a theory, game, or tech concept you genuinely love.',
+            'Draft Ugly First: Set a 15-minute timer to dump raw ideas on the page before letting your inner perfectionist edit.'
+          ],
+          idealStudySpot: 'Cozy corner booth in a late-night café or a quiet computer lab with whiteboard access.',
+          groupRole: 'Problem Solver & Idea Debugger — fixes tough logic bottlenecks and elevates concepts.',
+          stressReset: 'Explore an unrelated hobby, play strategy games, or watch deep-dive science explainers.',
+          careers: ['Software Architect', 'Research Scientist', 'Cybersecurity Analyst', 'UX Researcher', 'Actuary', 'Game Systems Designer'],
+          majors: ['Mathematics', 'Physics', 'Cognitive Science', 'Computer Science'],
+          matches: ['ENTJ', 'ENFJ']
+        },
+        ENTJ: {
+          code: 'ENTJ',
+          title: 'The Campus Commander',
+          group: 'Analyst',
+          emoji: '🚀',
+          tagline: 'Bold, decisive, and driven to turn ambitious visions into measurable results.',
+          gradient: 'from-[#6C47FF] via-[#8B3DFF] to-[#D946EF]',
+          overview: 'As an ENTJ in college, you are a natural leader who thrives on challenge, momentum, and big goals. Whether chairing a student organization, leading a capstone team, or pitching a startup idea, you inspire action and push everyone around you to level up.',
+          strengths: [
+            'Natural leadership presence that quickly brings structure and direction to chaotic teams.',
+            'Relentless goal orientation—excels at balancing coursework, internships, and clubs.',
+            'Confident communicator who shines in debates, presentations, and networking mixers.',
+            'Fast, logical decision-maker who thrives under high-stakes deadlines.'
+          ],
+          weaknesses: [
+            'Can accidentally take over group projects or come across as overly commanding.',
+            'Risk of burnout from over-scheduling classes, leadership roles, and side hustles.',
+            'May dismiss slower-paced teammates or emotionally nuanced viewpoints too quickly.',
+            'Struggles to relax without feeling like every hour must be "productive."'
+          ],
+          studyMethods: [
+            'Executive Study Sprints: Treat exam prep like a project launch—assign clear KPIs, milestones, and timed mock exams.',
+            'Lead a Study Group: Organizing and quizzing peers taps into your natural teaching energy and cements mastery.',
+            'Active Recall Drills: Use spaced-repetition flashcards and timed practice essays instead of passive re-reading.',
+            'Debate the Material: Challenge lecture theories during office hours to sharpen critical mastery.'
+          ],
+          idealStudySpot: 'Bookable glass study room with a whiteboard and a focused study crew.',
+          groupRole: 'Project Director — sets milestones, delegates tasks, and drives the final pitch.',
+          stressReset: 'High-intensity workout, competitive sports, or scheduling guilt-free downtime with friends.',
+          careers: ['Product Manager', 'Investment Banker', 'Startup Founder / CEO', 'Corporate Attorney', 'Strategy Consultant', 'Operations Director'],
+          majors: ['Business Administration', 'Finance', 'Political Science', 'Industrial Engineering'],
+          matches: ['INTP', 'INFP']
+        },
+        ENTP: {
+          code: 'ENTP',
+          title: 'The Innovative Debater',
+          group: 'Analyst',
+          emoji: '⚡',
+          tagline: 'Quick-witted, fearless, and always brimming with fresh perspectives.',
+          gradient: 'from-[#00C4CC] via-[#6C47FF] to-[#D946EF]',
+          overview: 'As an ENTP college student, you light up seminar rooms with sharp questions and creative sparks. You love intellectual sparring, pitching wild ideas that actually work, and sampling diverse electives. Routine bores you, so you turn campus life into an idea playground.',
+          strengths: [
+            'Electric brainstorming energy—can generate ten creative angles in five minutes.',
+            'Charismatic, persuasive presenter who excels at impromptu Q&A and pitch competitions.',
+            'Highly adaptable learner who thrives in dynamic, discussion-heavy courses.',
+            'Fearless innovator willing to challenge conventions and test new approaches.'
+          ],
+          weaknesses: [
+            'Starting five exciting projects and struggling to finish the tedious last 10% of each.',
+            'Can debate for sport and unintentionally make classmates feel put on the spot.',
+            'Prone to last-minute cramming when coursework feels predictable or repetitive.',
+            'Easily distracted by shiny new clubs, side ideas, or campus conversations.'
+          ],
+          studyMethods: [
+            'Devil’s Advocate Notes: Argue against every major lecture claim to engage your brain deeply and remember nuances.',
+            'Body-Doubling Sessions: Study alongside an accountable friend to stay anchored during routine exam prep.',
+            'Visual Mind Maps: Sketch messy, non-linear idea webs before structuring formal papers.',
+            'Short High-Variety Blocks: Rotate subjects every 40 minutes so novelty keeps your focus sharp.'
+          ],
+          idealStudySpot: 'Buzzy campus innovation hub, student union lounge, or vibrant coffee shop.',
+          groupRole: 'Creative Catalyst — sparks breakthrough concepts and delivers the winning presentation.',
+          stressReset: 'Attend an improv night, hackathon, or spirited late-night dinner debate with friends.',
+          careers: ['Entrepreneur / Venture Builder', 'Creative Director', 'Tech Product Manager', 'Trial Lawyer', 'Growth Marketer', 'Innovation Consultant'],
+          majors: ['Entrepreneurship', 'Communications', 'Design & Innovation', 'Economics'],
+          matches: ['INFJ', 'INTJ']
+        },
+        INFJ: {
+          code: 'INFJ',
+          title: 'The Insightful Visionary',
+          group: 'Diplomat',
+          emoji: '✨',
+          tagline: 'Deep, empathetic, and quietly determined to create meaningful impact.',
+          gradient: 'from-[#6C47FF] via-[#9333EA] to-[#00C4CC]',
+          overview: 'As an INFJ student, you look beyond grades to seek genuine meaning in what you study. You read people and subtle themes effortlessly, write with remarkable depth, and care deeply about making your campus and future career stand for something bigger.',
+          strengths: [
+            'Deep pattern recognition that connects human insight with big-picture academic themes.',
+            'Thoughtful, persuasive writer who crafts memorable essays and research narratives.',
+            'Quietly reliable teammate who mediates conflict and brings out everyone’s best work.',
+            'Strong intrinsic motivation whenever coursework aligns with personal purpose.'
+          ],
+          weaknesses: [
+            'High perfectionism that can cause quiet anxiety before submitting papers or speaking up.',
+            'Tendency to absorb classmates’ stress and say yes to too many favors.',
+            'Social battery drains rapidly in noisy dorms or back-to-back networking events.',
+            'Can disengage internally if a course feels cynical or disconnected from real impact.'
+          ],
+          studyMethods: [
+            'Story-Driven Synthesis: Weave dry lecture facts into a meaningful narrative or real-world human case study.',
+            'Aesthetic, Organized Notes: Use color-coded digital notes or Notion dashboards to keep your mental space calm and clear.',
+            'Quiet Morning Rituals: Tackle writing and conceptual readings during peaceful early hours before campus noise peaks.',
+            'Progress Over Perfection: Give yourself permission to write an imperfect rough draft 48 hours early.'
+          ],
+          idealStudySpot: 'Sunlit quiet window seat in the humanities library or a calm botanical courtyard.',
+          groupRole: 'Heart & Vision Keeper — aligns the team around a compelling story and polished final delivery.',
+          stressReset: 'Journaling, curating a calming playlist, nature walks, or one-on-one coffee with a close friend.',
+          careers: ['UX / Human-Centered Designer', 'Clinical or Counseling Psychologist', 'Editorial / Content Strategist', 'Nonprofit Program Director', 'Sustainability Consultant', 'Professor / Author'],
+          majors: ['Psychology', 'Sociology', 'Creative Writing', 'Environmental Studies'],
+          matches: ['ENFP', 'ENTP']
+        },
+        INFP: {
+          code: 'INFP',
+          title: 'The Authentic Dreamer',
+          group: 'Diplomat',
+          emoji: '🦋',
+          tagline: 'Imaginative, compassionate, and guided by a strong inner compass.',
+          gradient: 'from-[#00C4CC] via-[#8B3DFF] to-[#EC4899]',
+          overview: 'As an INFP on campus, you bring soul, originality, and empathy to every space you enter. You gravitate toward subjects that explore human stories, creativity, and ethics. When a topic resonates with your heart, your dedication and originality are unstoppable.',
+          strengths: [
+            'Rich imagination and authentic voice that shines in creative projects and essays.',
+            'Deep empathy that makes you a trusted friend, peer mentor, and inclusive collaborator.',
+            'Values-driven resilience—you work tirelessly on causes and topics you believe in.',
+            'Notices nuanced emotional and cultural layers that others completely miss.'
+          ],
+          weaknesses: [
+            'Hard to stay motivated for rigid, impersonal classes that lack creative freedom.',
+            'Can take critical professor feedback personally and spiral into self-doubt.',
+            'Prone to daydreaming or delaying logistics like citations, spreadsheets, and scheduling.',
+            'May avoid speaking up in competitive classrooms even when holding brilliant ideas.'
+          ],
+          studyMethods: [
+            'Personal Meaning Anchor: Ask "How could this concept help someone or tell a story?" before starting a dry chapter.',
+            'Visual & Creative Flashcards: Pair study notes with doodles, metaphors, or curated lo-fi playlists to make studying inviting.',
+            'Gentle Accountability: Partner with a supportive study buddy for quiet co-working sessions.',
+            'Small Rituals: Start with just a 10-minute commitment—momentum will carry you once you begin.'
+          ],
+          idealStudySpot: 'Cozy indie coffee shop, sunlit dorm desk with plants, or campus lawn under a tree.',
+          groupRole: 'Creative Soul — infuses originality, empathy, and memorable storytelling into projects.',
+          stressReset: 'Art, music, creative writing, indie films, or quiet recharging away from social media.',
+          careers: ['UX Writer / Storyteller', 'Art Therapist / Counselor', 'Brand & Visual Designer', 'Documentary Filmmaker', 'Social Impact Strategist', 'Librarian / Literary Editor'],
+          majors: ['English Literature', 'Fine Arts & Media', 'Psychology', 'Anthropology'],
+          matches: ['ENFJ', 'ENTJ']
+        },
+        ENFJ: {
+          code: 'ENFJ',
+          title: 'The Inspiring Mentor',
+          group: 'Diplomat',
+          emoji: '🌟',
+          tagline: 'Warm, articulate, and naturally gifted at bringing out the best in people.',
+          gradient: 'from-[#00B4BD] via-[#7D2AE8] to-[#F43F5E]',
+          overview: 'As an ENFJ college student, you are the heartbeat of campus communities. Whether leading orientation, hosting study groups, or championing student initiatives, you combine genuine warmth with sharp organization to rally people toward shared success.',
+          strengths: [
+            'Magnetic communicator who excels in presentations, seminars, and leadership interviews.',
+            'Naturally organizes study groups where every member feels encouraged and accountable.',
+            'High emotional intelligence—reads professor expectations and team dynamics effortlessly.',
+            'Driven, dependable, and committed to lifting others up alongside your own achievements.'
+          ],
+          weaknesses: [
+            'Classic over-committer—saying yes to every club, friend, and leadership role leads to exhaustion.',
+            'May prioritize keeping teammates happy over addressing a slacking group member directly.',
+            'Can tie self-worth too closely to external validation, grades, or others’ approval.',
+            'Struggles to carve out guilt-free solo time for deep independent exam prep.'
+          ],
+          studyMethods: [
+            'Collaborative Teaching Circles: Explaining lecture topics aloud to classmates locks information into your long-term memory.',
+            'Purpose-First Planning: Connect each course to your future impact so even tough prerequisites feel energizing.',
+            'Voice Memo Reviews: Record yourself summarizing key chapters like a podcast and replay while walking across campus.',
+            'Protected Solo Blocks: Schedule "Do Not Disturb" hours in your calendar just like important meetings.'
+          ],
+          idealStudySpot: 'Bright collaborative atrium, student leadership lounge, or a sunny group table.',
+          groupRole: 'Team Unifier & Presenter — motivates teammates, smooths friction, and nails the pitch.',
+          stressReset: 'Meaningful heart-to-heart with close friends, yoga/movement, or stepping back from group chats.',
+          careers: ['People & Culture / HR Leader', 'Higher Education Advisor', 'Public Relations Director', 'Healthcare Advocate', 'Organizational Psychologist', 'Executive Coach'],
+          majors: ['Communications', 'Education', 'Public Policy', 'Organizational Psychology'],
+          matches: ['INFP', 'INTP']
+        },
+        ENFP: {
+          code: 'ENFP',
+          title: 'The Campus Catalyst',
+          group: 'Diplomat',
+          emoji: '🎨',
+          tagline: 'Enthusiastic, creative, and energized by human connection and possibilities.',
+          gradient: 'from-[#00C4CC] via-[#8B3DFF] to-[#F472B6]',
+          overview: 'As an ENFP student, college is an adventure of ideas, friendships, and self-discovery. You bring infectious energy to classrooms, effortlessly bridge different friend groups, and see creative possibilities everywhere. Your warmth and originality turn ordinary projects into standouts.',
+          strengths: [
+            'Boundless creativity and enthusiasm that energizes group projects and campus clubs.',
+            'Effortless networker who builds genuine relationships with peers, mentors, and professors.',
+            'Flexible, open-minded thinker who excels in brainstorming and interdisciplinary electives.',
+            'Resilient optimist who reframes setbacks into fresh opportunities.'
+          ],
+          weaknesses: [
+            'Prone to shiny-object syndrome—juggling too many ideas, clubs, or last-minute pivots.',
+            'Routine administrative details like formatting bibliographies or repetitive drills feel painful.',
+            'Emotional highs and lows can sway study consistency right before finals.',
+            'Can over-socialize during exam week and leave writing to the final night.'
+          ],
+          studyMethods: [
+            'Color & Story Boards: Turn study guides into vibrant visual canvases, sticky-note walls, or Canva-style infographics.',
+            'Gamified Study Dates: Pair up with a focused friend at a lively café—25 minutes on, 5 minutes chatting.',
+            'Teach It Creatively: Turn tough concepts into analogies, mini-skits, or social-style explainer threads.',
+            'The 2-Minute Launchpad: Lower friction by opening your doc and writing just two sentences to beat inertia.'
+          ],
+          idealStudySpot: 'Lively sunlit coffee shop, creative maker-space, or campus quad with friends.',
+          groupRole: 'Spark & Storyteller — brings fresh ideas, upbeat morale, and engaging delivery.',
+          stressReset: 'Spontaneous road trip, live music, creative doodling, or laughing with your favorite people.',
+          careers: ['Brand & Creative Strategist', 'Journalist / Media Producer', 'UX / Service Designer', 'Community & Events Lead', 'Talent Acquisition Partner', 'Startup Marketer'],
+          majors: ['Marketing & Media', 'Design', 'Psychology', 'International Relations'],
+          matches: ['INFJ', 'INTJ']
+        },
+        ISTJ: {
+          code: 'ISTJ',
+          title: 'The Dependable Scholar',
+          group: 'Sentinel',
+          emoji: '📚',
+          tagline: 'Methodical, grounded, and trusted to deliver rock-solid excellence.',
+          gradient: 'from-[#0284C7] via-[#4F46E5] to-[#7D2AE8]',
+          overview: 'As an ISTJ college student, you are the gold standard of reliability and preparation. While others scramble the night before finals, you have already reviewed the syllabus, organized your notes, and executed your study plan. Professors and teammates deeply respect your integrity.',
+          strengths: [
+            'Unmatched consistency, punctuality, and attention to factual accuracy.',
+            'Excels at building repeatable study systems that deliver steady, high GPAs.',
+            'Trustworthy group member who always finishes their part thoroughly and on time.',
+            'Strong memory for concrete data, procedures, and historical or technical details.'
+          ],
+          weaknesses: [
+            'Can feel unsettled by vague, open-ended prompts with no clear grading rubric.',
+            'May resist new study tools or creative shortcuts when familiar routines feel safer.',
+            'Tendency to shoulder extra group work silently when teammates fall behind.',
+            'Can be overly hard on yourself over minor mistakes or unexpected schedule changes.'
+          ],
+          studyMethods: [
+            'Structured Weekly Checklist: Break every syllabus into weekly checkboxes and stick to consistent study blocks.',
+            'Practice-Test Mastery: Drill past quizzes, problem sets, and flashcards systematically until accuracy hits 95%+.',
+            'Cornell Note System: Keep clean, dated, well-indexed lecture notes with concise summary columns.',
+            'Clarify Early: Visit office hours early whenever an assignment prompt feels ambiguous.'
+          ],
+          idealStudySpot: 'Quiet designated desk in the main library or a tidy, clutter-free bedroom desk.',
+          groupRole: 'Operations Anchor — tracks requirements, fact-checks details, and guarantees on-time submission.',
+          stressReset: 'Stick to a calming evening routine, tidy your space, read nonfiction, or take a steady run.',
+          careers: ['Certified Public Accountant (CPA)', 'Data & Compliance Analyst', 'Civil / Aerospace Engineer', 'Healthcare Administrator', 'Supply Chain Manager', 'Legal / Financial Auditor'],
+          majors: ['Accounting', 'Civil Engineering', 'Finance', 'Health Sciences'],
+          matches: ['ESFP', 'ESTP']
+        },
+        ISFJ: {
+          code: 'ISFJ',
+          title: 'The Supportive Guardian',
+          group: 'Sentinel',
+          emoji: '🌿',
+          tagline: 'Thoughtful, diligent, and quietly dedicated to helping everyone thrive.',
+          gradient: 'from-[#00B4BD] via-[#3B82F6] to-[#8B3DFF]',
+          overview: 'As an ISFJ student, you combine steady academic work ethic with genuine kindness. You remember your friends’ exam schedules, take the clearest lecture notes in class, and create warm, dependable communities wherever you go on campus.',
+          strengths: [
+            'Conscientious, thorough preparation that builds deep mastery over time.',
+            'Extraordinary attention to detail—catches errors and remembers practical examples effortlessly.',
+            'Warm, cooperative teammate who makes everyone feel supported and included.',
+            'Calm, loyal presence during high-stress midterm and finals seasons.'
+          ],
+          weaknesses: [
+            'Difficulty saying no when classmates ask for notes, favors, or extra project work.',
+            'May undervalue your own achievements or hesitate to self-promote in internships.',
+            'Can feel overwhelmed by sudden syllabus changes or confrontational debates.',
+            'Tendency to internalize stress rather than asking professors for extensions or support.'
+          ],
+          studyMethods: [
+            'Clean Visual Summaries: Rewrite messy lecture notes into neat, color-coded study sheets you can review steadily.',
+            'Small Trusted Study Pairs: Review material one-on-one with a calm, reliable friend.',
+            'Real-Life Case Links: Anchor abstract concepts to practical human stories or clinical/real examples.',
+            'Gentle Pacing: Start studying 7–10 days before exams in calm 45-minute daily chunks to avoid cram stress.'
+          ],
+          idealStudySpot: 'Warm, quiet library nook or a cozy, well-organized study room with tea.',
+          groupRole: 'Careful Coordinator — keeps details polished, supports teammates, and ensures nothing slips through.',
+          stressReset: 'Baking, cozy movies, skincare/self-care night, or catching up with family and close friends.',
+          careers: ['Registered Nurse / Physician Assistant', 'Elementary or Special Ed Teacher', 'Occupational Therapist', 'Customer Success Manager', 'Museum Curator / Archivist', 'HR Specialist'],
+          majors: ['Nursing & Pre-Health', 'Education', 'Social Work', 'Nutrition Science'],
+          matches: ['ESTP', 'ESFP']
+        },
+        ESTJ: {
+          code: 'ESTJ',
+          title: 'The Campus Executive',
+          group: 'Sentinel',
+          emoji: '📋',
+          tagline: 'Organized, proactive, and built to get things done with clarity and standards.',
+          gradient: 'from-[#0284C7] via-[#6C47FF] to-[#9333EA]',
+          overview: 'As an ESTJ in university, you bring order, momentum, and real-world pragmatism to everything you touch. You love clear expectations, active campus organizations, and seeing hard work pay off in tangible achievements—from dean’s list honors to top internships.',
+          strengths: [
+            'Superb time management and ability to coordinate complex schedules with ease.',
+            'Direct, clear communicator who keeps meetings and group projects on track.',
+            'Strong work ethic and accountability—you follow through on every promise.',
+            'Practical thinker who excels at turning theories into real-world results.'
+          ],
+          weaknesses: [
+            'Can grow frustrated with overly abstract courses or teammates who ignore deadlines.',
+            'May come across as rigid or overly blunt when pushing for efficiency.',
+            'Tendency to measure self-worth strictly by grades, titles, and productivity.',
+            'Sometimes slow to pause and check in with personal emotions when burned out.'
+          ],
+          studyMethods: [
+            'Calendar Time-Blocking: Assign fixed daily slots for reading, practice problems, and review—and honor them like appointments.',
+            'Structured Group Drills: Run focused, agenda-driven study sessions with clear quiz targets.',
+            'Practical Application: Tie lecture concepts to real business cases, internships, or concrete numbers.',
+            'Early Milestone Buffers: Set personal deadlines 48 hours ahead of real due dates for peace of mind.'
+          ],
+          idealStudySpot: 'Structured library table or business-school study center with clear workspace.',
+          groupRole: 'Project Manager — creates the action plan, sets deadlines, and ensures top execution.',
+          stressReset: 'Structured gym session, team sports, organizing your week, or dinner with your inner circle.',
+          careers: ['Financial Manager', 'Project / Program Manager', 'Corporate Lawyer', 'Hospital / Operations Administrator', 'Sales Director', 'Real Estate Developer'],
+          majors: ['Business Management', 'Finance', 'Pre-Law / Political Science', 'Supply Chain'],
+          matches: ['ISFP', 'ISTP']
+        },
+        ESFJ: {
+          code: 'ESFJ',
+          title: 'The Community Builder',
+          group: 'Sentinel',
+          emoji: '🤝',
+          tagline: 'Welcoming, organized, and dedicated to creating vibrant, connected spaces.',
+          gradient: 'from-[#00C4CC] via-[#6C47FF] to-[#EC4899]',
+          overview: 'As an ESFJ student, you make college feel like home for everyone around you. You thrive in collaborative classrooms, campus clubs, and Greek or residential life. Blending social warmth with practical reliability, you turn classmates into lifelong networks.',
+          strengths: [
+            'Warm, approachable leader who effortlessly builds inclusive teams and study communities.',
+            'Organized and conscientious about deadlines, rubrics, and professor expectations.',
+            'Attentive listener who notices when a friend or group member needs encouragement.',
+            'Excels in collaborative learning, networking events, and client-facing projects.'
+          ],
+          weaknesses: [
+            'Sensitive to criticism or tension within group projects or friend circles.',
+            'Can overextend your calendar trying to attend every social event and help everyone.',
+            'May struggle to stay focused when studying completely alone for long stretches.',
+            'Sometimes leans too heavily on consensus rather than trusting your own bold take.'
+          ],
+          studyMethods: [
+            'Interactive Study Groups: Quiz each other with flashcards and talk through concepts aloud for peak retention.',
+            'Structured Aesthetic Planners: Keep shared calendars and clean checklists to balance social life and exams.',
+            'Professor Connection: Attend office hours—building rapport with instructors boosts motivation and clarity.',
+            'Reward Milestones: Pair completed study chapters with a coffee walk or dinner with friends.'
+          ],
+          idealStudySpot: 'Bright campus commons, study lounge, or cozy café table with a study buddy.',
+          groupRole: 'Morale & Logistics Lead — keeps everyone connected, organized, and smiling.',
+          stressReset: 'Host a cozy hangout, volunteer on campus, take a group fitness class, or call home.',
+          careers: ['Event & Experience Producer', 'Public Relations Specialist', 'Healthcare / Pediatric Nurse', 'Elementary Educator', 'Account Executive', 'Campus Life / Student Affairs Director'],
+          majors: ['Hospitality & Event Management', 'Public Relations', 'Nursing', 'Education'],
+          matches: ['ISTP', 'ISFP']
+        },
+        ISTP: {
+          code: 'ISTP',
+          title: 'The Hands-On Troubleshooter',
+          group: 'Explorer',
+          emoji: '🛠️',
+          tagline: 'Cool-headed, resourceful, and unbeatable at figuring out how things work.',
+          gradient: 'from-[#00A8B5] via-[#3B82F6] to-[#6C47FF]',
+          overview: 'As an ISTP on campus, you learn by doing, building, testing, and taking things apart. Long, meandering theory lectures put you to sleep, but put you in a lab, studio, hackathon, or real-world crisis and your calm precision steals the show.',
+          strengths: [
+            'Remarkable calm under pressure—handles tough exams and tech glitches without panicking.',
+            'Sharp practical intelligence and natural mastery of tools, code, data, or equipment.',
+            'Independent, low-drama teammate who focuses on efficient solutions over politics.',
+            'Learns complex technical skills rapidly through hands-on experimentation.'
+          ],
+          weaknesses: [
+            'Quickly bored by repetitive homework, heavy reading loads, or overly theoretical papers.',
+            'May wait until the last minute to start essays that don’t feel immediately practical.',
+            'Can seem detached or hard to read in group chats and social icebreakers.',
+            'Dislikes micromanagement or rigid, unnecessarily complicated rules.'
+          ],
+          studyMethods: [
+            'Build-to-Learn: Turn concepts into labs, code snippets, simulations, or worked problems rather than passive reading.',
+            'Focused Short Bursts: Study in crisp 30-minute active problem-solving sprints with clear breaks.',
+            'Cut the Fluff: Focus on core formulas, diagrams, and high-yield exam mechanics.',
+            'Solo Practice First: Master the technical core independently before syncing briefly with teammates.'
+          ],
+          idealStudySpot: 'Engineering lab, maker-space, or a quiet corner with room to spread out gear.',
+          groupRole: 'Technical Fixer — builds the prototype, solves bugs, and rescues tight deadlines.',
+          stressReset: 'Outdoor sports, cycling, gaming, tinkering with hardware/cars, or solo recharge time.',
+          careers: ['Mechanical / Robotics Engineer', 'Software & DevOps Engineer', 'Emergency Medicine / Paramedic', 'Commercial Pilot', 'Forensic Analyst', 'Industrial Designer'],
+          majors: ['Mechanical Engineering', 'Computer Engineering', 'Kinesiology', 'Aviation & Tech'],
+          matches: ['ESFJ', 'ESTJ']
+        },
+        ISFP: {
+          code: 'ISFP',
+          title: 'The Creative Explorer',
+          group: 'Explorer',
+          emoji: '🎵',
+          tagline: 'Artistic, grounded, and tuned into beauty, authenticity, and the present moment.',
+          gradient: 'from-[#00C4CC] via-[#7D2AE8] to-[#F43F5E]',
+          overview: 'As an ISFP college student, you experience campus life through creativity, sensory detail, and quiet authenticity. You prefer showing your talent through design, craft, music, or thoughtful action rather than loud self-promotion. You bring fresh aesthetics and warmth everywhere.',
+          strengths: [
+            'Strong eye for visual design, aesthetics, and authentic creative expression.',
+            'Gentle, non-judgmental teammate who keeps group atmospheres relaxed and supportive.',
+            'Hands-on learner who excels in studios, labs, fieldwork, and experiential classes.',
+            'Stays true to personal values while adapting smoothly to the moment.'
+          ],
+          weaknesses: [
+            'Rigid long-term planning and dry, theory-heavy exams can feel draining.',
+            'Can avoid necessary conflict or delay starting daunting academic papers.',
+            'Sometimes underestimates your own capabilities in competitive environments.',
+            'Easily overwhelmed by harsh criticism or chaotic, overly rigid schedules.'
+          ],
+          studyMethods: [
+            'Visual & Tactile Study Aids: Use sketches, diagrams, color-coded index cards, or physical models to remember concepts.',
+            'Curate Your Atmosphere: Good lighting, a favorite playlist, and a cozy desk dramatically boost your focus.',
+            'Experiential Anchoring: Connect coursework to real art, fieldwork, clinical cases, or hands-on projects.',
+            'Chunk & Flow: Focus on one small, doable task today instead of stressing about the whole semester.'
+          ],
+          idealStudySpot: 'Aesthetic café with great playlists, art studio, or sunlit campus courtyard.',
+          groupRole: 'Design & Craft Lead — elevates visual decks, prototypes, and user experience.',
+          stressReset: 'Photography walk, sketching, playing music, cooking a favorite meal, or spending time in nature.',
+          careers: ['UI / Visual Designer', 'Fashion or Interior Designer', 'Veterinarian / Wildlife Specialist', 'Physical Therapist', 'Photographer / Videographer', 'Culinary Artist / Chef'],
+          majors: ['Graphic & UI Design', 'Architecture', 'Fine Arts', 'Veterinary / Animal Science'],
+          matches: ['ESTJ', 'ESFJ']
+        },
+        ESTP: {
+          code: 'ESTP',
+          title: 'The Bold Dynamo',
+          group: 'Explorer',
+          emoji: '🔥',
+          tagline: 'Energetic, street-smart, and thriving where action and opportunity meet.',
+          gradient: 'from-[#00C4CC] via-[#5B4BFF] to-[#F97316]',
+          overview: 'As an ESTP in college, you bring electric energy, confidence, and practical savvy to campus. You learn fastest in live action—case competitions, internships, sports, and social leadership. You think fast on your feet and turn pressure into peak performance.',
+          strengths: [
+            'Fearless, engaging communicator who shines in live pitches, sales, and interviews.',
+            'Reads the room instantly and adapts strategy in real time with street-smart pragmatism.',
+            'High-energy doer who turns stalled group discussions into immediate action.',
+            'Thrives in fast-paced environments, sports, and experiential learning.'
+          ],
+          weaknesses: [
+            'Sitting still through two-hour theoretical lectures tests your patience.',
+            'Prone to leaving long research papers until the final 24-hour adrenaline window.',
+            'Can skip fine-print syllabus instructions or overlook long-term planning details.',
+            'FOMO can pull you toward campus social life right before major midterms.'
+          ],
+          studyMethods: [
+            'High-Energy Active Recall: Turn exam prep into rapid-fire quiz games, timed drills, or whiteboard races.',
+            'Real-World Case Method: Study concepts through live company stories, sports stats, or hands-on simulations.',
+            'Move While Reviewing: Listen to lecture summaries at the gym or pace while rehearsing key points aloud.',
+            'Short Competitive Sprints: Challenge yourself to finish a set in 20 minutes—then earn an immediate break.'
+          ],
+          idealStudySpot: 'Lively student center, café with energy, or dynamic group whiteboard space.',
+          groupRole: 'Action Driver & Closer — breaks deadlocks, negotiates resources, and crushes the live pitch.',
+          stressReset: 'Intense workout, intramural sports, spontaneous outing with friends, or trying something new.',
+          careers: ['Tech Sales / Account Executive', 'Entrepreneur', 'Sports Marketing Manager', 'Emergency Responder / Paramedic', 'Financial Trader', 'Real Estate Broker'],
+          majors: ['Business & Entrepreneurship', 'Sports Management', 'Finance', 'Hospitality'],
+          matches: ['ISFJ', 'ISTJ']
+        },
+        ESFP: {
+          code: 'ESFP',
+          title: 'The Campus Luminary',
+          group: 'Explorer',
+          emoji: '🎉',
+          tagline: 'Vibrant, spontaneous, and gifted at turning everyday campus life into joy.',
+          gradient: 'from-[#00C4CC] via-[#8B3DFF] to-[#FB7185]',
+          overview: 'As an ESFP student, you are the life of campus—warm, expressive, observant, and genuinely excited about people and experiences. You excel in interactive classes, performances, and team collaborations, bringing positivity and human warmth wherever you go.',
+          strengths: [
+            'Natural stage presence and charisma that captivate audiences during presentations.',
+            'Warm, upbeat collaborator who makes group work genuinely fun and inclusive.',
+            'Observant of real-world people and trends—thrives in hands-on, social environments.',
+            'Flexible, resilient, and able to lift classmates’ spirits during tough exam weeks.'
+          ],
+          weaknesses: [
+            'Long solo study sessions in silent libraries can quickly drain your motivation.',
+            'Easy to get pulled into spontaneous campus plans instead of starting assignments early.',
+            'May dread heavy abstract theory, long footnotes, or rigid multi-month schedules.',
+            'Can take harsh academic feedback to heart before bouncing back.'
+          ],
+          studyMethods: [
+            'Social Study Parties: Host upbeat group review sessions with snacks, flashcards, and friendly quizzes.',
+            'Multimedia Learning: Pair textbook chapters with YouTube explainers, podcasts, and visual slide decks.',
+            'Kinesthetic Breaks: Keep study sessions lively (25 mins study / 5 mins stretch, music, or snack).',
+            'Story & Example Memory: Link every vocabulary term to a funny friend story or pop-culture reference.'
+          ],
+          idealStudySpot: 'Sunny campus café, lively common room, or cozy study hangout with friends.',
+          groupRole: 'Energy & Presentation Star — keeps morale high and brings the final presentation to life.',
+          stressReset: 'Concerts, dance/fitness classes, grabbing food with friends, or exploring the city.',
+          careers: ['Social Media & Brand Creator', 'Event & Entertainment Producer', 'Public Relations / Talent Manager', 'Travel & Hospitality Lead', 'Pediatric / Physical Therapist', 'Broadcast / Performing Artist'],
+          majors: ['Media & Entertainment', 'Public Relations', 'Performing Arts', 'Hospitality & Tourism'],
+          matches: ['ISTJ', 'ISFJ']
+        }
+      };
+
+      const STORAGE_KEY = 'campusSpark_mbti_history_v1';
+
+      // =========================================================================
+      // 3. STATE MANAGEMENT
+      // =========================================================================
+      const state = {
+        answers: {}, // { questionId: numericValue (+3, +1, -1, -3) }
+        currentResult: null,
+        history: []
+      };
+
+      // =========================================================================
+      // 4. DOM REFERENCES
+      // =========================================================================
+      const dom = {
+        quizView: document.getElementById('quizView'),
+        loadingView: document.getElementById('loadingView'),
+        analysisView: document.getElementById('analysisView'),
+        analysisContent: document.getElementById('analysisContent'),
+        questionsContainer: document.getElementById('questionsContainer'),
+        mbtiForm: document.getElementById('mbtiForm'),
+        studentNameInput: document.getElementById('studentNameInput'),
+        studentMajorInput: document.getElementById('studentMajorInput'),
+        validationAlert: document.getElementById('validationAlert'),
+        validationAlertText: document.getElementById('validationAlertText'),
+        navProgressWrapper: document.getElementById('navProgressWrapper'),
+        navProgressText: document.getElementById('navProgressText'),
+        navProgressBar: document.getElementById('navProgressBar'),
+        mobileProgressBarTrack: document.getElementById('mobileProgressBarTrack'),
+        mobileProgressBar: document.getElementById('mobileProgressBar'),
+        bottomProgressCount: document.getElementById('bottomProgressCount'),
+        bottomProgressPercent: document.getElementById('bottomProgressPercent'),
+        bottomProgressHint: document.getElementById('bottomProgressHint'),
+        demoFillBtn: document.getElementById('demoFillBtn'),
+        resetQuizBtn: document.getElementById('resetQuizBtn'),
+        brandHomeBtn: document.getElementById('brandHomeBtn'),
+        toastContainer: document.getElementById('toastContainer'),
+        openExplorerBtn: document.getElementById('openExplorerBtn'),
+        closeExplorerBtn: document.getElementById('closeExplorerBtn'),
+        explorerModal: document.getElementById('explorerModal'),
+        explorerModalBody: document.getElementById('explorerModalBody'),
+        openHistoryBtn: document.getElementById('openHistoryBtn'),
+        historyCountBadge: document.getElementById('historyCountBadge'),
+        closeHistoryBtn: document.getElementById('closeHistoryBtn'),
+        historyModal: document.getElementById('historyModal'),
+        historyModalBody: document.getElementById('historyModalBody'),
+        clearHistoryBtn: document.getElementById('clearHistoryBtn')
+      };
+
+      // =========================================================================
+      // 5. UTILITY HELPERS (Safe Storage, Toast, Clipboard, Escaping)
+      // =========================================================================
+      function escapeHTML(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function loadHistory() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              state.history = parsed;
+            }
+          }
+        } catch (err) {
+          // Graceful fallback if localStorage is restricted in sandboxed iframes
+          state.history = [];
+        }
+        updateHistoryButton();
+      }
+
+      function saveHistoryToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.history.slice(0, 12)));
+        } catch (err) {
+          // Ignore storage quota / sandbox errors gracefully
+        }
+        updateHistoryButton();
+      }
+
+      function updateHistoryButton() {
+        if (state.history.length > 0) {
+          dom.openHistoryBtn.classList.remove('hidden');
+          dom.openHistoryBtn.classList.add('inline-flex');
+          dom.historyCountBadge.textContent = String(state.history.length);
+        } else {
+          dom.openHistoryBtn.classList.add('hidden');
+          dom.openHistoryBtn.classList.remove('inline-flex');
+        }
+      }
+
+      function showToast(message, type = 'success') {
+        const toast = document.createElement('div');
+        const styles = type === 'error'
+          ? 'bg-rose-600 text-white shadow-rose-500/25'
+          : 'bg-slate-900 text-white shadow-purple-500/20';
+
+        toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold shadow-xl ${styles} transition-all duration-300 opacity-0 translate-y-2`;
+        toast.innerHTML = `
+          <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+            ${type === 'error' ? '!' : '✓'}
+          </span>
+          <span class="flex-1">${escapeHTML(message)}</span>
+        `;
+        dom.toastContainer.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.classList.remove('opacity-0', 'translate-y-2');
+        });
+
+        setTimeout(() => {
+          toast.classList.add('opacity-0', '-translate-y-2');
+          setTimeout(() => toast.remove(), 300);
+        }, 3200);
+      }
+
+      function copyTextToClipboard(text) {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.className = 'fixed -left-[9999px] top-0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          const copied = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          if (copied) {
+            showToast('MBTI analysis summary copied to clipboard!');
+          } else {
+            showToast('Could not copy automatically. Please try again.', 'error');
+          }
+        } catch (err) {
+          showToast('Copy unavailable in this browser context.', 'error');
+        }
+      }
+
+      // =========================================================================
+      // 6. RENDER SINGLE-PAGE MULTIPLE-CHOICE QUESTIONNAIRE
+      // =========================================================================
+      function getCategoryBadgeStyle(category) {
+        switch (category) {
+          case 'Campus Energy':
+            return 'bg-cyan-50 text-cyan-700 border-cyan-200/70';
+          case 'Learning Style':
+            return 'bg-purple-50 text-purple-700 border-purple-200/70';
+          case 'Decision Making':
+            return 'bg-indigo-50 text-indigo-700 border-indigo-200/70';
+          default:
+            return 'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200/70';
+        }
+      }
+
+      function renderQuestions() {
+        const fragment = document.createDocumentFragment();
+
+        QUESTIONS.forEach((q, idx) => {
+          const numStr = String(idx + 1).padStart(2, '0');
+          const badgeStyle = getCategoryBadgeStyle(q.category);
+
+          const card = document.createElement('div');
+          card.id = `question-card-${q.id}`;
+          card.className = 'bg-white/95 backdrop-blur-md rounded-2xl border border-purple-100/90 p-5 sm:p-6 shadow-sm hover:border-purple-300/80 hover:shadow-md transition-all duration-200';
+
+          const optionsHtml = CHOICE_OPTIONS.map((opt) => {
+            const inputId = `q${q.id}_val${opt.value}`;
+            const isChecked = state.answers[q.id] === opt.value;
+            return `
+              <label for="${inputId}"
+                data-option-for="${q.id}"
+                data-value="${opt.value}"
+                class="group relative flex items-center justify-center sm:justify-start gap-2.5 px-3.5 py-3 rounded-xl border cursor-pointer select-none transition-all duration-150 ${
+                  isChecked
+                    ? 'bg-gradient-to-r from-[#6C47FF] to-[#8B3DFF] text-white border-transparent shadow-md shadow-purple-500/25'
+                    : 'bg-slate-50/80 text-slate-700 border-slate-200/80 hover:bg-purple-50/70 hover:border-purple-300'
+                }">
+                <input
+                  id="${inputId}"
+                  type="radio"
+                  name="question_${q.id}"
+                  value="${opt.value}"
+                  ${isChecked ? 'checked' : ''}
+                  class="sr-only"
+                />
+                <span class="w-4 h-4 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
+                  isChecked
+                    ? 'border-white bg-white/25'
+                    : 'border-slate-300 bg-white group-hover:border-[#7D2AE8]'
+                }">
+                  <span class="w-2 h-2 rounded-full bg-white transition-transform ${isChecked ? 'scale-100' : 'scale-0'}"></span>
+                </span>
+                <span class="text-xs sm:text-sm font-semibold leading-tight text-center sm:text-left">${opt.label}</span>
+              </label>
+            `;
+          }).join('');
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-100 text-slate-600">
+                  Q${numStr}
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badgeStyle}">
+                  ${escapeHTML(q.category)}
+                </span>
+              </div>
+              <span id="status-badge-${q.id}" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full transition-all ${
+                state.answers[q.id] !== undefined
+                  ? 'bg-emerald-50 text-emerald-600 border border-emerald-200/80'
+                  : 'bg-slate-50 text-slate-400 border border-slate-100'
+              }">
+                ${state.answers[q.id] !== undefined ? '✓ Answered' : 'Unanswered'}
+              </span>
+            </div>
+
+            <p class="text-sm sm:text-base font-semibold text-slate-800 leading-relaxed mb-4">
+              ${escapeHTML(q.text)}
+            </p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" role="radiogroup" aria-label="Question ${idx + 1}">
+              ${optionsHtml}
+            </div>
+          `;
+
+          fragment.appendChild(card);
+        });
+
+        dom.questionsContainer.innerHTML = '';
+        dom.questionsContainer.appendChild(fragment);
+        updateProgressUI();
+      }
+
+      // Fast targeted card styling update when a student selects a multiple-choice option
+      function handleOptionSelect(questionId, value) {
+        state.answers[questionId] = value;
+
+        const card = document.getElementById(`question-card-${questionId}`);
+        if (card) {
+          // Remove unanswered highlight if present
+          card.classList.remove('ring-2', 'ring-rose-400', 'border-rose-300', 'bg-rose-50/30');
+          card.classList.add('border-purple-200/90');
+
+          const labels = card.querySelectorAll(`[data-option-for="${questionId}"]`);
+          labels.forEach((lbl) => {
+            const optVal = Number(lbl.getAttribute('data-value'));
+            const isSelected = optVal === value;
+            const circle = lbl.querySelector('span:first-of-type');
+            const dot = circle ? circle.querySelector('span') : null;
+
+            if (isSelected) {
+              lbl.className = 'group relative flex items-center justify-center sm:justify-start gap-2.5 px-3.5 py-3 rounded-xl border cursor-pointer select-none transition-all duration-150 bg-gradient-to-r from-[#6C47FF] to-[#8B3DFF] text-white border-transparent shadow-md shadow-purple-500/25';
+              if (circle) circle.className = 'w-4 h-4 rounded-full border flex items-center justify-center shrink-0 transition-colors border-white bg-white/25';
+              if (dot) dot.className = 'w-2 h-2 rounded-full bg-white transition-transform scale-100';
+            } else {
+              lbl.className = 'group relative flex items-center justify-center sm:justify-start gap-2.5 px-3.5 py-3 rounded-xl border cursor-pointer select-none transition-all duration-150 bg-slate-50/80 text-slate-700 border-slate-200/80 hover:bg-purple-50/70 hover:border-purple-300';
+              if (circle) circle.className = 'w-4 h-4 rounded-full border flex items-center justify-center shrink-0 transition-colors border-slate-300 bg-white group-hover:border-[#7D2AE8]';
+              if (dot) dot.className = 'w-2 h-2 rounded-full bg-white transition-transform scale-0';
+            }
+          });
+        }
+
+        const statusBadge = document.getElementById(`status-badge-${questionId}`);
+        if (statusBadge) {
+          statusBadge.textContent = '✓ Answered';
+          statusBadge.className = 'inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full transition-all bg-emerald-50 text-emerald-600 border border-emerald-200/80';
+        }
+
+        if (Object.keys(state.answers).length === QUESTIONS.length) {
+          dom.validationAlert.classList.add('hidden');
+        }
+
+        updateProgressUI();
+      }
+
+      function updateProgressUI() {
+        const answeredCount = Object.keys(state.answers).length;
+        const total = QUESTIONS.length;
+        const pct = Math.round((answeredCount / total) * 100);
+
+        dom.navProgressText.textContent = `${answeredCount} / ${total} Answered`;
+        dom.navProgressBar.style.width = `${pct}%`;
+        dom.mobileProgressBar.style.width = `${pct}%`;
+
+        dom.bottomProgressCount.textContent = `${answeredCount} of ${total} answered`;
+        dom.bottomProgressPercent.textContent = `${pct}%`;
+
+        if (answeredCount === total) {
+          dom.bottomProgressHint.textContent = 'All set! Click Save & Analyze to view your MBTI blueprint.';
+          dom.bottomProgressPercent.className = 'text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+        } else {
+          const remaining = total - answeredCount;
+          dom.bottomProgressHint.textContent = `${remaining} ${remaining === 1 ? 'question' : 'questions'} left to unlock your report.`;
+          dom.bottomProgressPercent.className = 'text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-[#6C47FF]';
+        }
+      }
+
+      // =========================================================================
+      // 7. MBTI SCORING ENGINE
+      // =========================================================================
+      function calculateMBTIResult() {
+        const rawScores = { EI: 0, SN: 0, TF: 0, JP: 0 };
+
+        QUESTIONS.forEach((q) => {
+          const val = Number(state.answers[q.id]);
+          // Positive direction maps to E, S, T, J; negative maps to I, N, F, P
+          const isFirstPole = ['E', 'S', 'T', 'J'].includes(q.target);
+          rawScores[q.axis] += isFirstPole ? val : -val;
+        });
+
+        // Each axis has 5 questions with range [-15, +15] (span = 30), always odd -> zero ties!
+        const toPercent = (score) => Math.round(((score + 15) / 30) * 100);
+
+        const ePct = toPercent(rawScores.EI);
+        const sPct = toPercent(rawScores.SN);
+        const tPct = toPercent(rawScores.TF);
+        const jPct = toPercent(rawScores.JP);
+
+        const typeCode =
+          (rawScores.EI >= 0 ? 'E' : 'I') +
+          (rawScores.SN >= 0 ? 'S' : 'N') +
+          (rawScores.TF >= 0 ? 'T' : 'F') +
+          (rawScores.JP >= 0 ? 'J' : 'P');
+
+        return {
+          id: `res_${Date.now()}`,
+          typeCode,
+          studentName: dom.studentNameInput.value.trim(),
+          studentMajor: dom.studentMajorInput.value.trim(),
+          timestamp: new Date().toLocaleString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
+            hour: 'numeric',
+            minute: '2-digit'
+          }),
+          dimensions: [
+            {
+              key: 'EI',
+              label: 'Energy & Campus Style',
+              leftCode: 'E',
+              leftName: 'Extraversion',
+              leftPct: ePct,
+              rightCode: 'I',
+              rightName: 'Introversion',
+              rightPct: 100 - ePct,
+              winner: rawScores.EI >= 0 ? 'left' : 'right',
+              insight: rawScores.EI >= 0
+                ? 'You gain momentum through discussions, clubs, and collaborative energy.'
+                : 'You recharge through quiet focus, reflection, and meaningful one-on-ones.'
+            },
+            {
+              key: 'SN',
+              label: 'Information & Learning Lens',
+              leftCode: 'S',
+              leftName: 'Sensing',
+              leftPct: sPct,
+              rightCode: 'N',
+              rightName: 'Intuition',
+              rightPct: 100 - sPct,
+              winner: rawScores.SN >= 0 ? 'left' : 'right',
+              insight: rawScores.SN >= 0
+                ? 'You learn best with real-world examples, clear rubrics, and practical application.'
+                : 'You thrive on big-picture theories, cross-subject connections, and creative angles.'
+            },
+            {
+              key: 'TF',
+              label: 'Decision & Collaboration Filter',
+              leftCode: 'T',
+              leftName: 'Thinking',
+              leftPct: tPct,
+              rightCode: 'F',
+              rightName: 'Feeling',
+              rightPct: 100 - tPct,
+              winner: rawScores.TF >= 0 ? 'left' : 'right',
+              insight: rawScores.TF >= 0
+                ? 'You evaluate ideas objectively through logic, consistency, and measurable outcomes.'
+                : 'You prioritize human impact, shared values, and supportive team harmony.'
+            },
+            {
+              key: 'JP',
+              label: 'Planning & Study Rhythm',
+              leftCode: 'J',
+              leftName: 'Judging',
+              leftPct: jPct,
+              rightCode: 'P',
+              rightName: 'Perceiving',
+              rightPct: 100 - jPct,
+              winner: rawScores.JP >= 0 ? 'left' : 'right',
+              insight: rawScores.JP >= 0
+                ? 'You prefer clear schedules, early milestones, and structured predictability.'
+                : 'You thrive with flexibility, spontaneous inspiration, and adaptable workflows.'
+            }
+          ]
+        };
+      }
+
+      // =========================================================================
+      // 8. RENDER ANALYSIS PAGE
+      // =========================================================================
+      function renderAnalysisPage(result) {
+        const profile = MBTI_PROFILES[result.typeCode];
+        if (!profile) return;
+
+        state.currentResult = result;
+
+        const greetingName = result.studentName ? `${escapeHTML(result.studentName)}'s` : 'Your';
+        const majorPill = result.studentMajor
+          ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-semibold text-white border border-white/25">🎓 ${escapeHTML(result.studentMajor)}</span>`
+          : '';
+
+        const dimensionsHtml = result.dimensions.map((d) => {
+          const isLeft = d.winner === 'left';
+          const dominantName = isLeft ? d.leftName : d.rightName;
+          const dominantPct = isLeft ? d.leftPct : d.rightPct;
+
+          return `
+            <div class="p-4 rounded-2xl bg-slate-50/80 border border-purple-100/70">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">${d.label}</span>
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#00C4CC]/15 to-[#8B3DFF]/15 text-[#6C47FF]">
+                  ${dominantPct}% ${dominantName}
+                </span>
+              </div>
+
+              <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                <span class="${isLeft ? 'text-[#6C47FF]' : 'text-slate-400'}">${d.leftCode} · ${d.leftName} (${d.leftPct}%)</span>
+                <span class="${!isLeft ? 'text-[#8B3DFF]' : 'text-slate-400'}">(${d.rightPct}%) ${d.rightName} · ${d.rightCode}</span>
+              </div>
+
+              <div class="w-full h-3 rounded-full bg-purple-100/80 overflow-hidden flex">
+                <div class="h-full transition-all duration-700 ${isLeft ? 'bg-gradient-to-r from-[#00C4CC] to-[#6C47FF]' : 'bg-slate-300/70'}" style="width: ${d.leftPct}%"></div>
+                <div class="h-full transition-all duration-700 ${!isLeft ? 'bg-gradient-to-r from-[#7D2AE8] to-[#D946EF]' : 'bg-slate-200/70'}" style="width: ${d.rightPct}%"></div>
+              </div>
+
+              <p class="mt-2 text-xs text-slate-600">${d.insight}</p>
+            </div>
+          `;
+        }).join('');
+
+        const strengthsHtml = profile.strengths.map((item) => `
+          <li class="flex items-start gap-3 p-3 rounded-xl bg-emerald-50/60 border border-emerald-100">
+            <span class="w-5 h-5 rounded-full bg-emerald-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+            <span class="text-sm text-slate-700 leading-relaxed">${escapeHTML(item)}</span>
+          </li>
+        `).join('');
+
+        const weaknessesHtml = profile.weaknesses.map((item) => `
+          <li class="flex items-start gap-3 p-3 rounded-xl bg-rose-50/60 border border-rose-100">
+            <span class="w-5 h-5 rounded-full bg-rose-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">!</span>
+            <span class="text-sm text-slate-700 leading-relaxed">${escapeHTML(item)}</span>
+          </li>
+        `).join('');
+
+        const studyMethodsHtml = profile.studyMethods.map((tip, i) => {
+          const parts = tip.split(':');
+          const headline = parts[0];
+          const body = parts.slice(1).join(':').trim();
+          return `
+            <div class="p-4 rounded-2xl bg-white border border-purple-100 shadow-sm flex items-start gap-3.5">
+              <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#00C4CC] to-[#7D2AE8] text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm">
+                0${i + 1}
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">${escapeHTML(headline)}</h4>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${escapeHTML(body)}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const careersHtml = profile.careers.map((career) => `
+          <div class="flex items-center gap-2.5 p-3 rounded-xl bg-gradient-to-r from-slate-50 to-purple-50/50 border border-purple-100/80">
+            <span class="w-2 h-2 rounded-full bg-gradient-to-r from-[#00C4CC] to-[#8B3DFF] shrink-0"></span>
+            <span class="text-sm font-semibold text-slate-800">${escapeHTML(career)}</span>
+          </div>
+        `).join('');
+
+        const majorsHtml = profile.majors.map((major) => `
+          <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-bold bg-purple-50 text-[#6C47FF] border border-purple-200/70">
+            ${escapeHTML(major)}
+          </span>
+        `).join('');
+
+        const matchesHtml = profile.matches.map((matchCode) => {
+          const mProfile = MBTI_PROFILES[matchCode];
+          return `
+            <button type="button" data-preview-type="${matchCode}"
+              class="flex-1 min-w-[140px] text-left p-3.5 rounded-2xl bg-white hover:bg-purple-50/70 border border-purple-100 hover:border-purple-300 shadow-sm transition-all group cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-lg font-black bg-gradient-to-r from-[#00A8B5] via-[#6C47FF] to-[#8B3DFF] bg-clip-text text-transparent">${matchCode}</span>
+                <span class="text-lg">${mProfile.emoji}</span>
+              </div>
+              <p class="text-xs font-bold text-slate-700 mt-1">${escapeHTML(mProfile.title)}</p>
+              <p class="text-[11px] text-[#7D2AE8] font-semibold mt-1 group-hover:underline">View profile →</p>
+            </button>
+          `;
+        }).join('');
+
+        dom.analysisContent.innerHTML = `
+          <!-- Hero Result Card -->
+          <div class="rounded-3xl bg-gradient-to-br ${profile.gradient} p-6 sm:p-9 text-white shadow-2xl shadow-purple-600/20 relative overflow-hidden">
+            <div aria-hidden="true" class="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-white/15 blur-2xl"></div>
+            <div aria-hidden="true" class="absolute -bottom-20 -left-12 w-56 h-56 rounded-full bg-black/10 blur-2xl"></div>
+
+            <div class="relative z-10">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-bold border border-white/25">
+                    ✦ ${profile.group} Archetype
+                  </span>
+                  ${majorPill}
+                </div>
+                <span class="text-xs text-white/80 font-medium">Saved ${escapeHTML(result.timestamp)}</span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-4xl sm:text-5xl shadow-lg shrink-0">
+                  ${profile.emoji}
+                </div>
+                <div>
+                  <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-white/85">
+                    ${greetingName} College MBTI Type
+                  </p>
+                  <div class="flex flex-wrap items-baseline gap-3 mt-1">
+                    <h1 class="text-4xl sm:text-6xl font-black tracking-tight">${profile.code}</h1>
+                    <span class="text-xl sm:text-2xl font-extrabold text-white/95">${escapeHTML(profile.title)}</span>
+                  </div>
+                  <p class="mt-2 text-sm sm:text-base text-white/90 font-medium max-w-2xl">
+                    "${escapeHTML(profile.tagline)}"
+                  </p>
+                </div>
+              </div>
+
+              <p class="mt-6 p-4 rounded-2xl bg-black/15 backdrop-blur-sm border border-white/15 text-sm sm:text-base text-white/95 leading-relaxed">
+                ${escapeHTML(profile.overview)}
+              </p>
+
+              <!-- Action Bar -->
+              <div class="mt-6 flex flex-wrap items-center gap-2.5 print:hidden">
+                <button id="copySummaryBtn" type="button"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white text-[#6C47FF] font-bold text-xs sm:text-sm hover:bg-purple-50 shadow-md transition-all cursor-pointer">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <span>Copy Summary</span>
+                </button>
+
+                <button id="printReportBtn" type="button"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white font-bold text-xs sm:text-sm border border-white/25 transition-all cursor-pointer">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                  </svg>
+                  <span>Print / Save PDF</span>
+                </button>
+
+                <button id="retakeQuizBtn" type="button"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-slate-900/30 hover:bg-slate-900/45 backdrop-blur-md text-white font-bold text-xs sm:text-sm border border-white/20 transition-all cursor-pointer">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                  <span>Retake Assessment</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4-Dimension Breakdown Card -->
+          <div class="bg-white/95 backdrop-blur-xl rounded-3xl border border-purple-100 p-6 sm:p-7 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div>
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Your 4 Personality Dimensions</h2>
+                <p class="text-xs sm:text-sm text-slate-500">How your preferences balance across campus life.</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-50 text-[#6C47FF] border border-purple-100">
+                Trait Spectrum
+              </span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${dimensionsHtml}
+            </div>
+          </div>
+
+          <!-- Strengths & Weaknesses 2-Column Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white/95 backdrop-blur-xl rounded-3xl border border-emerald-100 p-6 shadow-sm">
+              <div class="flex items-center gap-2.5 mb-4">
+                <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg">💪</div>
+                <div>
+                  <h2 class="text-lg font-extrabold text-slate-900">Personality Strengths</h2>
+                  <p class="text-xs text-slate-500">What sets you apart at university</p>
+                </div>
+              </div>
+              <ul class="space-y-2.5">
+                ${strengthsHtml}
+              </ul>
+            </div>
+
+            <div class="bg-white/95 backdrop-blur-xl rounded-3xl border border-rose-100 p-6 shadow-sm">
+              <div class="flex items-center gap-2.5 mb-4">
+                <div class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg">🎯</div>
+                <div>
+                  <h2 class="text-lg font-extrabold text-slate-900">Weaknesses &amp; Growth Areas</h2>
+                  <p class="text-xs text-slate-500">Watch-outs during busy semesters</p>
+                </div>
+              </div>
+              <ul class="space-y-2.5">
+                ${weaknessesHtml}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Tailored Study Methods & Campus Blueprint -->
+          <div class="p-[1.5px] rounded-3xl bg-gradient-to-r from-[#00C4CC] via-[#7D2AE8] to-[#D946EF] shadow-lg shadow-purple-500/10">
+            <div class="bg-[#FAF9FF] rounded-[22.5px] p-6 sm:p-7">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#00C4CC] via-[#6C47FF] to-[#8B3DFF] text-white flex items-center justify-center text-xl shadow-md">
+                    📖
+                  </div>
+                  <div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Tailored College Study Blueprint</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">High-impact learning strategies built for ${profile.code} minds</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${studyMethodsHtml}
+              </div>
+
+              <!-- Quick Campus Lifestyle Cards -->
+              <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                <div class="p-4 rounded-2xl bg-white border border-cyan-100 shadow-sm">
+                  <p class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-700 mb-1">📍 Ideal Study Spot</p>
+                  <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHTML(profile.idealStudySpot)}</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white border border-purple-100 shadow-sm">
+                  <p class="text-[11px] font-extrabold uppercase tracking-wider text-purple-700 mb-1">👥 Group Project Role</p>
+                  <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHTML(profile.groupRole)}</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white border border-fuchsia-100 shadow-sm">
+                  <p class="text-[11px] font-extrabold uppercase tracking-wider text-fuchsia-700 mb-1">🔋 Stress Reset</p>
+                  <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHTML(profile.stressReset)}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recommended Careers, Majors & Study Buddy Matches -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 bg-white/95 backdrop-blur-xl rounded-3xl border border-purple-100 p-6 shadow-sm">
+              <div class="flex items-center gap-2.5 mb-4">
+                <div class="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-lg">💼</div>
+                <div>
+                  <h2 class="text-lg font-extrabold text-slate-900">Recommended Careers</h2>
+                  <p class="text-xs text-slate-500">Paths where ${profile.code} talents naturally shine</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+                ${careersHtml}
+              </div>
+
+              <div class="pt-4 border-t border-slate-100">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Great-Fit College Majors</p>
+                <div class="flex flex-wrap gap-2">
+                  ${majorsHtml}
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white/95 backdrop-blur-xl rounded-3xl border border-purple-100 p-6 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2.5 mb-4">
+                  <div class="w-10 h-10 rounded-2xl bg-fuchsia-100 text-fuchsia-600 flex items-center justify-center text-lg">✨</div>
+                  <div>
+                    <h2 class="text-lg font-extrabold text-slate-900">Best Study Buddies</h2>
+                    <p class="text-xs text-slate-500">Complementary MBTI matches</p>
+                  </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 mb-4 leading-relaxed">
+                  Teaming up with these types balances your blind spots during tough courses and capstone projects:
+                </p>
+                <div class="flex flex-col gap-3">
+                  ${matchesHtml}
+                </div>
+              </div>
+
+              <button id="exploreAllFromReportBtn" type="button"
+                class="mt-5 w-full py-2.5 px-4 rounded-full text-xs font-bold text-[#6C47FF] bg-purple-50 hover:bg-purple-100 border border-purple-200/70 transition-colors cursor-pointer print:hidden">
+                Browse All 16 MBTI Types →
+              </button>
+            </div>
+          </div>
+        `;
+
+        // Bind Analysis Page Action Listeners
+        const copyBtn = document.getElementById('copySummaryBtn');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', () => {
+            const dimSummary = result.dimensions
+              .map((d) => {
+                const winName = d.winner === 'left' ? d.leftName : d.rightName;
+                const winPct = d.winner === 'left' ? d.leftPct : d.rightPct;
+                return `${winName} (${winPct}%)`;
+              })
+              .join(' | ');
+
+            const summaryText = [
+              `✨ CampusSpark AI — College MBTI Blueprint`,
+              result.studentName ? `Student: ${result.studentName}${result.studentMajor ? ` (${result.studentMajor})` : ''}` : '',
+              `MBTI Type: ${profile.code} — ${profile.title} ${profile.emoji}`,
+              `Traits: ${dimSummary}`,
+              ``,
+              `💪 Top Strengths: ${profile.strengths.slice(0, 2).join(' ')}`,
+              `📖 Top Study Tip: ${profile.studyMethods[0]}`,
+              `💼 Recommended Careers: ${profile.careers.join(', ')}`
+            ].filter(Boolean).join('\n');
+
+            copyTextToClipboard(summaryText);
+          });
+        }
+
+        const printBtn = document.getElementById('printReportBtn');
+        if (printBtn) {
+          printBtn.addEventListener('click', () => {
+            try {
+              window.print();
+            } catch (err) {
+              showToast('Print dialog is unavailable in this preview frame.', 'error');
+            }
+          });
+        }
+
+        const retakeBtn = document.getElementById('retakeQuizBtn');
+        if (retakeBtn) {
+          retakeBtn.addEventListener('click', () => {
+            switchView('quiz');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+
+        const exploreBtn = document.getElementById('exploreAllFromReportBtn');
+        if (exploreBtn) {
+          exploreBtn.addEventListener('click', () => openExplorerModal());
+        }
+
+        dom.analysisContent.querySelectorAll('[data-preview-type]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const code = btn.getAttribute('data-preview-type');
+            openExplorerModal(code);
+          });
+        });
+      }
+
+      // =========================================================================
+      // 9. VIEW SWITCHING
+      // =========================================================================
+      function switchView(viewName) {
+        dom.quizView.classList.add('hidden');
+        dom.loadingView.classList.add('hidden');
+        dom.analysisView.classList.add('hidden');
+
+        if (viewName === 'quiz') {
+          dom.quizView.classList.remove('hidden');
+          dom.navProgressWrapper.classList.remove('md:hidden');
+          dom.navProgressWrapper.classList.add('md:flex');
+          dom.mobileProgressBarTrack.classList.remove('hidden');
+        } else if (viewName === 'loading') {
+          dom.loadingView.classList.remove('hidden');
+          dom.navProgressWrapper.classList.add('md:hidden');
+          dom.navProgressWrapper.classList.remove('md:flex');
+          dom.mobileProgressBarTrack.classList.add('hidden');
+        } else if (viewName === 'analysis') {
+          dom.analysisView.classList.remove('hidden');
+          dom.navProgressWrapper.classList.add('md:hidden');
+          dom.navProgressWrapper.classList.remove('md:flex');
+          dom.mobileProgressBarTrack.classList.add('hidden');
+        }
+      }
+
+      // =========================================================================
+      // 10. EXPLORE ALL 16 TYPES MODAL
+      // =========================================================================
+      function openExplorerModal(selectedTypeCode = null) {
+        dom.explorerModal.classList.remove('hidden');
+        if (selectedTypeCode && MBTI_PROFILES[selectedTypeCode]) {
+          renderExplorerDetail(selectedTypeCode);
+        } else {
+          renderExplorerGrid();
+        }
+      }
+
+      function renderExplorerGrid() {
+        const codes = Object.keys(MBTI_PROFILES);
+        const cardsHtml = codes.map((code) => {
+          const p = MBTI_PROFILES[code];
+          return `
+            <button type="button" data-explorer-code="${code}"
+              class="text-left p-4 rounded-2xl bg-slate-50 hover:bg-purple-50/70 border border-slate-200/80 hover:border-purple-300 transition-all group cursor-pointer">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-lg font-black bg-gradient-to-r from-[#00A8B5] via-[#6C47FF] to-[#8B3DFF] bg-clip-text text-transparent">${p.code}</span>
+                <span class="text-xl">${p.emoji}</span>
+              </div>
+              <p class="text-xs font-bold text-slate-800">${escapeHTML(p.title)}</p>
+              <p class="text-[11px] text-slate-500 mt-1 line-clamp-2">${escapeHTML(p.tagline)}</p>
+            </button>
+          `;
+        }).join('');
+
+        dom.explorerModalBody.innerHTML = `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            ${cardsHtml}
+          </div>
+        `;
+
+        dom.explorerModalBody.querySelectorAll('[data-explorer-code]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            renderExplorerDetail(btn.getAttribute('data-explorer-code'));
+          });
+        });
+      }
+
+      function renderExplorerDetail(code) {
+        const p = MBTI_PROFILES[code];
+        if (!p) return;
+
+        dom.explorerModalBody.innerHTML = `
+          <button id="backToExplorerGridBtn" type="button"
+            class="inline-flex items-center gap-1.5 text-xs font-bold text-[#6C47FF] hover:underline mb-4 cursor-pointer">
+            ← Back to all 16 types
+          </button>
+
+          <div class="rounded-2xl bg-gradient-to-r ${p.gradient} p-5 text-white mb-5">
+            <div class="flex items-center gap-3.5">
+              <span class="text-4xl">${p.emoji}</span>
+              <div>
+                <div class="flex items-baseline gap-2">
+                  <h3 class="text-2xl font-black">${p.code}</h3>
+                  <span class="text-base font-bold text-white/95">${escapeHTML(p.title)}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-white/90 mt-0.5">${escapeHTML(p.tagline)}</p>
+              </div>
+            </div>
+            <p class="mt-3 text-xs sm:text-sm text-white/95 leading-relaxed">${escapeHTML(p.overview)}</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+            <div class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-100">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-2">💪 Key Strengths</h4>
+              <ul class="space-y-1.5 text-xs text-slate-700">
+                ${p.strengths.map((s) => `<li>• ${escapeHTML(s)}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="p-4 rounded-2xl bg-rose-50/60 border border-rose-100">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-rose-700 mb-2">🎯 Growth Areas</h4>
+              <ul class="space-y-1.5 text-xs text-slate-700">
+                ${p.weaknesses.map((w) => `<li>• ${escapeHTML(w)}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-purple-50/70 border border-purple-100 mb-4">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-purple-700 mb-2">📖 Top College Study Tips</h4>
+            <ul class="space-y-1.5 text-xs text-slate-700">
+              ${p.studyMethods.map((m) => `<li>• ${escapeHTML(m)}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-2">💼 Recommended Careers &amp; Majors</h4>
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              ${p.careers.map((c) => `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white text-slate-700 border border-slate-200">${escapeHTML(c)}</span>`).join('')}
+            </div>
+            <p class="text-[11px] text-slate-500">
+              <strong class="text-slate-700">Great-Fit Majors:</strong> ${p.majors.map((m) => escapeHTML(m)).join(', ')}
+            </p>
+          </div>
+        `;
+
+        const backBtn = document.getElementById('backToExplorerGridBtn');
+        if (backBtn) {
+          backBtn.addEventListener('click', renderExplorerGrid);
+        }
+      }
+
+      function closeExplorerModal() {
+        dom.explorerModal.classList.add('hidden');
+      }
+
+      // =========================================================================
+      // 11. SAVED RESULTS HISTORY MODAL
+      // =========================================================================
+      function openHistoryModal() {
+        renderHistoryList();
+        dom.historyModal.classList.remove('hidden');
+      }
+
+      function closeHistoryModal() {
+        dom.historyModal.classList.add('hidden');
+      }
+
+      function renderHistoryList() {
+        if (!state.history.length) {
+          dom.historyModalBody.innerHTML = `
+            <div class="text-center py-8">
+              <p class="text-sm font-semibold text-slate-500">No saved assessments yet.</p>
+              <p class="text-xs text-slate-400 mt-1">Complete the quiz and click Save &amp; Analyze to store your results here.</p>
+            </div>
+          `;
+          return;
+        }
+
+        dom.historyModalBody.innerHTML = state.history.map((item, index) => {
+          const p = MBTI_PROFILES[item.typeCode];
+          if (!p) return '';
+          const studentLabel = item.studentName ? escapeHTML(item.studentName) : 'College Student';
+          const majorLabel = item.studentMajor ? ` • ${escapeHTML(item.studentMajor)}` : '';
+          return `
+            <button type="button" data-history-index="${index}"
+              class="w-full text-left p-4 rounded-2xl bg-slate-50 hover:bg-purple-50/70 border border-slate-200/80 hover:border-purple-300 transition-all flex items-center justify-between gap-3 cursor-pointer">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr ${p.gradient} text-white flex items-center justify-center text-xl shrink-0 shadow-sm">
+                  ${p.emoji}
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="text-base font-black text-slate-900">${p.code}</span>
+                    <span class="text-xs font-bold text-[#6C47FF] truncate">${escapeHTML(p.title)}</span>
+                  </div>
+                  <p class="text-xs text-slate-600 truncate">${studentLabel}${majorLabel}</p>
+                  <p class="text-[11px] text-slate-400 mt-0.5">${escapeHTML(item.timestamp)}</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-[#7D2AE8] shrink-0">View →</span>
+            </button>
+          `;
+        }).join('');
+
+        dom.historyModalBody.querySelectorAll('[data-history-index]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-history-index'));
+            const selected = state.history[idx];
+            if (selected) {
+              closeHistoryModal();
+              renderAnalysisPage(selected);
+              switchView('analysis');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+        });
+      }
+
+      // =========================================================================
+      // 12. EVENT LISTENERS & INITIALIZATION
+      // =========================================================================
+      function handleFormSubmit(e) {
+        e.preventDefault();
+
+        // Check for any unanswered questions
+        const unanswered = QUESTIONS.filter((q) => state.answers[q.id] === undefined);
+
+        if (unanswered.length > 0) {
+          dom.validationAlert.classList.remove('hidden');
+          dom.validationAlertText.textContent =
+            `Please answer the remaining ${unanswered.length} ${unanswered.length === 1 ? 'question' : 'questions'} highlighted in red before saving.`;
+
+          // Highlight unanswered cards
+          unanswered.forEach((q) => {
+            const card = document.getElementById(`question-card-${q.id}`);
+            if (card) {
+              card.classList.add('ring-2', 'ring-rose-400', 'border-rose-300', 'bg-rose-50/30');
+            }
+          });
+
+          // Scroll smoothly to the first unanswered question
+          const firstMissingCard = document.getElementById(`question-card-${unanswered[0].id}`);
+          if (firstMissingCard) {
+            firstMissingCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+
+          showToast(`${unanswered.length} ${unanswered.length === 1 ? 'question' : 'questions'} left to answer.`, 'error');
+          return;
+        }
+
+        // All questions answered -> score, save, and transition to Analysis Page
+        dom.validationAlert.classList.add('hidden');
+        const result = calculateMBTIResult();
+
+        state.history.unshift(result);
+        saveHistoryToStorage();
+
+        switchView('loading');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        setTimeout(() => {
+          renderAnalysisPage(result);
+          switchView('analysis');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          showToast(`Saved! Your MBTI type is ${result.typeCode}.`);
+        }, 650);
+      }
+
+      function handleDemoFill() {
+        const values = [3, 1, -1, -3];
+        QUESTIONS.forEach((q) => {
+          const randomVal = values[Math.floor(Math.random() * values.length)];
+          state.answers[q.id] = randomVal;
+        });
+
+        dom.validationAlert.classList.add('hidden');
+        renderQuestions();
+        showToast('Demo responses filled! Click "Save & Analyze My MBTI" below.');
+      }
+
+      function handleResetQuiz() {
+        state.answers = {};
+        dom.studentNameInput.value = '';
+        dom.studentMajorInput.value = '';
+        dom.validationAlert.classList.add('hidden');
+        renderQuestions();
+        showToast('All answers have been cleared.');
+      }
+
+      function bindEvents() {
+        // Delegate radio selection changes across all 20 multiple-choice cards
+        dom.questionsContainer.addEventListener('change', (e) => {
+          const target = e.target;
+          if (target && target.matches('input[type="radio"]')) {
+            const match = target.name.match(/^question_(\d+)$/);
+            if (match) {
+              const qId = Number(match[1]);
+              const val = Number(target.value);
+              handleOptionSelect(qId, val);
+            }
+          }
+        });
+
+        // Form submission (Save & Analyze)
+        dom.mbtiForm.addEventListener('submit', handleFormSubmit);
+
+        // Demo fill & Clear buttons
+        dom.demoFillBtn.addEventListener('click', handleDemoFill);
+        dom.resetQuizBtn.addEventListener('click', handleResetQuiz);
+
+        // Brand button returns to quiz view
+        dom.brandHomeBtn.addEventListener('click', () => {
+          switchView('quiz');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 16-Type Explorer Modal controls
+        dom.openExplorerBtn.addEventListener('click', () => openExplorerModal());
+        dom.closeExplorerBtn.addEventListener('click', closeExplorerModal);
+        dom.explorerModal.addEventListener('click', (e) => {
+          if (e.target === dom.explorerModal) closeExplorerModal();
+        });
+
+        // Saved History Modal controls
+        dom.openHistoryBtn.addEventListener('click', openHistoryModal);
+        dom.closeHistoryBtn.addEventListener('click', closeHistoryModal);
+        dom.historyModal.addEventListener('click', (e) => {
+          if (e.target === dom.historyModal) closeHistoryModal();
+        });
+        dom.clearHistoryBtn.addEventListener('click', () => {
+          state.history = [];
+          saveHistoryToStorage();
+          renderHistoryList();
+          closeHistoryModal();
+          showToast('Saved assessment history cleared.');
+        });
+
+        // Escape key closes open modals
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeExplorerModal();
+            closeHistoryModal();
+          }
+        });
+      }
+
+      function init() {
+        try {
+          loadHistory();
+          renderQuestions();
+          bindEvents();
+          switchView('quiz');
+        } catch (err) {
+          showToast('An error occurred initializing the assessment.', 'error');
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
